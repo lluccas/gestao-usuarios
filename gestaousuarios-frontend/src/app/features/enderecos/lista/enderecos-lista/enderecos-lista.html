@@ -1,0 +1,216 @@
+
+<div class="enderecos-container">
+
+  <div class="enderecos-header">
+    <div>
+      <h1>Meus Endereços</h1>
+      <p>Consulte os endereços cadastrados na sua conta.</p>
+    </div>
+
+    <button
+      class="btn-adicionar"
+      type="button"
+      (click)="abrirFormulario()">
+      + Adicionar endereço
+    </button>
+  </div>
+
+  @if (mostrarFormulario) {
+    <div class="formulario-endereco">
+
+      <div class="formulario-header">
+        <h2>{{ editando ? 'Editar endereço' : 'Novo endereço' }}</h2>
+        <p>
+          {{ editando
+            ? 'Altere os dados do endereço selecionado.'
+            : 'Preencha os dados do endereço que deseja cadastrar.' }}
+        </p>
+      </div>
+
+      <form
+        (ngSubmit)="editando ? atualizarEndereco() : cadastrarEndereco()"
+        #enderecoForm="ngForm">
+
+        <div class="formulario-grid">
+
+          <div class="campo">
+            <label for="cep">CEP</label>
+            <input
+              id="cep"
+              type="text"
+              name="cep"
+              [(ngModel)]="novoEndereco.cep"
+              placeholder="00000-000"
+              maxlength="9"
+              required
+            />
+          </div>
+
+          <div class="campo">
+            <label for="logradouro">Logradouro</label>
+            <input
+              id="logradouro"
+              type="text"
+              name="logradouro"
+              [(ngModel)]="novoEndereco.logradouro"
+              placeholder="Rua, avenida..."
+            />
+          </div>
+
+          <div class="campo">
+            <label for="numero">Número</label>
+            <input
+              id="numero"
+              type="text"
+              name="numero"
+              [(ngModel)]="novoEndereco.numero"
+              placeholder="Número"
+              maxlength="20"
+              required
+            />
+          </div>
+
+          <div class="campo">
+            <label for="complemento">Complemento</label>
+            <input
+              id="complemento"
+              type="text"
+              name="complemento"
+              [(ngModel)]="novoEndereco.complemento"
+              placeholder="Apartamento, bloco..."
+            />
+          </div>
+
+          <div class="campo">
+            <label for="bairro">Bairro</label>
+            <input
+              id="bairro"
+              type="text"
+              name="bairro"
+              [(ngModel)]="novoEndereco.bairro"
+              placeholder="Bairro"
+            />
+          </div>
+
+          <div class="campo">
+            <label for="cidade">Cidade</label>
+            <input
+              id="cidade"
+              type="text"
+              name="cidade"
+              [(ngModel)]="novoEndereco.cidade"
+              placeholder="Cidade"
+            />
+          </div>
+
+          <div class="campo">
+            <label for="estado">Estado</label>
+            <input
+              id="estado"
+              type="text"
+              name="estado"
+              [(ngModel)]="novoEndereco.estado"
+              placeholder="UF"
+              maxlength="2"
+            />
+          </div>
+
+        </div>
+
+        <div class="formulario-acoes">
+
+          <button
+            type="button"
+            class="btn-cancelar"
+            (click)="cancelarFormulario()">
+            Cancelar
+          </button>
+
+          <button
+            type="submit"
+            class="btn-salvar"
+            [disabled]="enderecoForm.invalid || salvando">
+            {{ salvando
+              ? 'Salvando...'
+              : (editando ? 'Salvar alterações' : 'Cadastrar endereço') }}
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+  }
+
+  @if (carregando) {
+    <div class="estado-container">
+      <div class="loader"></div>
+      <p>Carregando endereços...</p>
+    </div>
+  } @else if (enderecos.length === 0) {
+    <div class="estado-container vazio">
+      <div class="estado-icone">⌖</div>
+      <h2>Nenhum endereço cadastrado</h2>
+      <p>Você ainda não possui endereços cadastrados na sua conta.</p>
+    </div>
+  } @else {
+    <div class="enderecos-lista">
+
+      @for (endereco of enderecos; track endereco.id) {
+        <div class="endereco-card">
+
+          <div class="endereco-card-header">
+            <div class="endereco-icone">⌂</div>
+            <span class="endereco-titulo">Endereço cadastrado</span>
+          </div>
+
+          <h2>{{ endereco.logradouro }}, {{ endereco.numero }}</h2>
+
+          @if (endereco.complemento) {
+            <p class="endereco-complemento">
+              {{ endereco.complemento }}
+            </p>
+          }
+
+          <div class="endereco-detalhes">
+            <p>
+              <span>Bairro</span>
+              {{ endereco.bairro }}
+            </p>
+
+            <p>
+              <span>Cidade / Estado</span>
+              {{ endereco.cidade }} - {{ endereco.estado }}
+            </p>
+
+            <p>
+              <span>CEP</span>
+              {{ endereco.cep }}
+            </p>
+          </div>
+
+          <div class="endereco-acoes">
+
+            <button
+              type="button"
+              class="btn-editar"
+              (click)="editarEndereco(endereco)">
+              Editar
+            </button>
+
+            <button
+              type="button"
+              class="btn-excluir"
+              (click)="excluirEndereco(endereco.id)">
+              Excluir endereço
+            </button>
+
+          </div>
+
+        </div>
+      }
+
+    </div>
+  }
+
+</div>

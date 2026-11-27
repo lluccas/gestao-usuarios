@@ -1,0 +1,289 @@
+
+.dashboard-container {
+  min-height: 100vh;
+  background: #f4f7fc;
+  color: #1e293b;
+}
+
+/* Cabeçalho */
+.dashboard-header {
+  min-height: 82px;
+  padding: 16px 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: #ffffff;
+  border-bottom: 1px solid #e5eaf2;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+}
+
+.dashboard-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-icon {
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #eaf1ff;
+  color: #2457a7;
+  border-radius: 12px;
+}
+
+.brand-icon mat-icon {
+  font-size: 27px;
+  width: 27px;
+  height: 27px;
+}
+
+.dashboard-brand h1 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 700;
+  color: #1e3a68;
+}
+
+.dashboard-brand span {
+  display: block;
+  margin-top: 4px;
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.dashboard-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.perfil-badge {
+  padding: 7px 13px;
+  border-radius: 20px;
+  background: #eaf1ff;
+  color: #2457a7;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* Conteúdo principal */
+.dashboard-content {
+  width: 100%;
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 55px 30px 30px;
+}
+
+/* Boas-vindas */
+.dashboard-welcome {
+  padding: 38px 40px;
+  margin-bottom: 42px;
+  border-radius: 18px;
+  background: linear-gradient(120deg, #2457a7, #3975ca);
+  color: #ffffff;
+  box-shadow: 0 10px 25px rgba(36, 87, 167, 0.15);
+}
+
+.welcome-label {
+  display: inline-block;
+  margin-bottom: 14px;
+  color: #dbeafe;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.dashboard-welcome h2 {
+  margin: 0 0 12px;
+  font-size: 29px;
+  font-weight: 700;
+}
+
+.dashboard-welcome p {
+  max-width: 620px;
+  margin: 0;
+  color: #eaf2ff;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* Seção de opções */
+.dashboard-section {
+  margin-bottom: 45px;
+}
+
+.section-heading {
+  margin-bottom: 22px;
+}
+
+.section-heading h3 {
+  margin: 0 0 7px;
+  color: #1e293b;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.section-heading p {
+  margin: 0;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.dashboard-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+/* Cards */
+.dashboard-card {
+  position: relative;
+  min-height: 155px;
+  padding: 25px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  text-align: left;
+  background: #ffffff;
+  border: 1px solid #e5eaf2;
+  border-radius: 15px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.dashboard-card:hover {
+  transform: translateY(-4px);
+  border-color: #b9cef2;
+  box-shadow: 0 12px 25px rgba(15, 23, 42, 0.08);
+}
+
+.dashboard-card:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 3px;
+}
+
+.card-icon {
+  flex-shrink: 0;
+  width: 58px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+}
+
+.card-icon mat-icon {
+  font-size: 30px;
+  width: 30px;
+  height: 30px;
+}
+
+.usuarios-icon {
+  color: #2457a7;
+  background: #eaf1ff;
+}
+
+.enderecos-icon {
+  color: #087e73;
+  background: #e3f6f2;
+}
+
+.card-content {
+  flex: 1;
+}
+
+.card-content h4 {
+  margin: 0 0 9px;
+  color: #1e3a68;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.card-content p {
+  margin: 0;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.card-arrow {
+  flex-shrink: 0;
+  color: #94a3b8;
+  transition: transform 0.2s ease;
+}
+
+.dashboard-card:hover .card-arrow {
+  color: #2457a7;
+  transform: translateX(4px);
+}
+
+/* Rodapé */
+.dashboard-footer {
+  padding-top: 22px;
+  border-top: 1px solid #e2e8f0;
+  text-align: center;
+}
+
+.dashboard-footer p {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  .dashboard-header {
+    padding: 15px 20px;
+  }
+
+  .dashboard-content {
+    padding: 35px 20px 25px;
+  }
+
+  .dashboard-options {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-welcome {
+    padding: 30px 25px;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard-header {
+    align-items: flex-start;
+  }
+
+  .dashboard-brand h1 {
+    font-size: 15px;
+  }
+
+  .dashboard-header-actions {
+    gap: 8px;
+    flex-direction: column;
+    align-items: flex-end;
+  }
+
+  .dashboard-welcome h2 {
+    font-size: 23px;
+  }
+
+  .dashboard-welcome p {
+    font-size: 13px;
+  }
+
+  .dashboard-card {
+    padding: 18px;
+    gap: 12px;
+  }
+
+  .card-icon {
+    width: 48px;
+    height: 48px;
+  }
+}

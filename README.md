@@ -1,59 +1,297 @@
-# GestaousuariosFrontend
+# Gestão de Usuários
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.0.
+Sistema web para gerenciamento de usuários e endereços, desenvolvido com **Java e Spring Boot no backend** e **Angular no frontend**.
 
-## Development server
+O projeto possui autenticação com JWT, controle de acesso por perfil e operações de cadastro, consulta, atualização e exclusão de usuários e endereços.
 
-To start a local development server, run:
+## Tecnologias utilizadas
+
+
+
+\### Backend
+
+\- Java
+
+\- Spring Boot
+
+\- Spring Security
+
+\- Spring Data JPA
+
+\- Hibernate
+
+\- JWT (autenticação e autorização)
+
+\- BCrypt (criptografia de senhas)
+
+\- Maven
+
+\- JUnit e Mockito
+
+
+
+\### Frontend
+
+\- Angular
+
+\- TypeScript
+
+\- Angular Material
+
+\- HTML e CSS
+
+\- Toastr
+
+
+
+\## Funcionalidades
+
+
+
+\- Cadastro de usuários.
+
+\- Autenticação com e-mail e senha.
+
+\- Geração e validação de tokens JWT.
+
+\- Controle de acesso por perfil (`ADMIN` e `USER`).
+
+\- Gerenciamento de usuários.
+
+\- Gerenciamento de endereços.
+
+\- Consulta de endereço por meio da integração com ViaCEP.
+
+\- Proteção de rotas no frontend.
+
+\- Tratamento global de exceções no backend.
+
+\- Paginação na listagem de usuários.
+
+
+
+\## Estrutura do projeto
+
+
+
+```text
+
+gestaousuarios/
+
+│
+
+├── gestaousuarios/              # Backend - Spring Boot
+
+│   ├── src/
+
+│   │   ├── main/
+
+│   │   │   ├── java/
+
+│   │   │   └── resources/
+
+│   │   └── test/
+
+│   ├── pom.xml
+
+│   └── mvnw
+
+│
+
+├── gestaousuarios-frontend/     # Frontend - Angular
+
+│   ├── src/
+
+│   │   └── app/
+
+│   │       ├── core/
+
+│   │       ├── features/
+
+│   │       └── shared/
+
+│   ├── angular.json
+
+│   └── package.json
+
+│
+
+└── README.md
+
+```
+
+
+
+\## Como executar o projeto
+
+
+
+\### 1. Backend
+
+
+
+Entre na pasta do backend:
+
+
 
 ```bash
+
+cd gestaousuarios
+
+```
+
+
+
+Execute os testes:
+
+
+
+```bash
+
+.\\mvnw.cmd clean test
+
+```
+
+
+
+Inicie a aplicação:
+
+
+
+```bash
+
+.\\mvnw.cmd spring-boot:run
+
+```
+
+
+
+Configure previamente as propriedades de conexão com o banco de dados e as demais variáveis necessárias no ambiente local.
+
+
+
+\### 2. Frontend
+
+
+
+Em outro terminal, entre na pasta do frontend:
+
+
+
+```bash
+
+cd gestaousuarios-frontend
+
+```
+
+
+
+Instale as dependências:
+
+
+
+```bash
+
+npm install
+
+```
+
+
+
+Inicie a aplicação:
+
+
+
+```bash
+
 ng serve
+
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
 
-## Code scaffolding
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Acesse pelo navegador:
+
+
+
+```text
+
+http://localhost:4200
+
+```
+
+
+
+\## Testes
+
+
+
+\### Backend
+
+
 
 ```bash
-ng generate component component-name
+
+.\\mvnw.cmd clean test
+
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+
+
+\### Frontend
+
+
 
 ```bash
-ng generate --help
+
+ng test --watch=false
+
 ```
 
-## Building
 
-To build the project run:
 
-```bash
-ng build
-```
+\## Principais endpoints da API
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
 
-## Running unit tests
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+| Método | Endpoint | Descrição |
 
-```bash
-ng test
-```
+|---|---|---|
 
-## Running end-to-end tests
+| POST | `/api/auth/login` | Autenticação |
 
-For end-to-end (e2e) testing, run:
+| POST | `/api/usuarios` | Cadastro de usuário |
 
-```bash
-ng e2e
-```
+| GET | `/api/usuarios` | Listagem de usuários |
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+| GET | `/api/usuarios/me` | Consulta do usuário autenticado |
 
-## Additional Resources
+| GET | `/api/usuarios/{usuarioId}/enderecos` | Listagem de endereços |
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+
+
+A API utiliza autenticação JWT e autorização baseada nos perfis de acesso.
+
+
+
+\## Segurança
+
+
+
+\- Autenticação baseada em JWT.
+
+\- Senhas armazenadas com BCrypt.
+
+\- Controle de permissões por perfil.
+
+\- Proteção de endpoints no backend.
+
+\- Validação de acesso aos recursos de cada usuário.
+
+
+
+\## Objetivo
+
+
+
+Projeto desenvolvido para aplicar conhecimentos de desenvolvimento Full Stack, arquitetura de aplicações, construção de APIs REST, segurança, integração entre frontend e backend e testes automatizados.

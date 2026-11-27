@@ -1,0 +1,63 @@
+
+<div class="login-container">
+
+  <div class="login-card">
+
+    <div class="login-header">
+      <h1>Gestão de Usuários</h1>
+      <p>Acesse sua conta para continuar</p>
+    </div>
+
+    <form (ngSubmit)="entrar(loginForm)" #loginForm="ngForm">
+
+      <mat-form-field appearance="outline">
+        <mat-label>E-mail</mat-label>
+
+        <input
+          matInput
+          type="email"
+          name="email"
+          [(ngModel)]="email"
+          placeholder="seu@email.com"
+          required
+          email
+        />
+
+        <mat-icon matSuffix>email</mat-icon>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Senha</mat-label>
+
+        <input
+          matInput
+          type="password"
+          name="senha"
+          [(ngModel)]="senha"
+          placeholder="Digite sua senha"
+          required
+        />
+
+        <mat-icon matSuffix>lock</mat-icon>
+      </mat-form-field>
+
+      <button
+          mat-flat-button
+          color="primary"
+          type="submit"
+          [disabled]="carregando">
+
+          {{ carregando ? 'Entrando...' : 'Entrar' }}
+
+      </button>
+
+    </form>
+
+    <div class="login-footer">
+      <span>Não possui uma conta?</span>
+      <a routerLink="/registro">Criar conta</a>
+    </div>
+
+  </div>
+
+</div>

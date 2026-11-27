@@ -1,0 +1,367 @@
+
+.enderecos-container {
+  padding: 32px;
+  min-height: 100%;
+  background: #f5f7fb;
+}
+
+/* Cabeçalho */
+.enderecos-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+
+.enderecos-header h1 {
+  margin: 0 0 8px;
+  color: #1e293b;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.enderecos-header p,
+.formulario-header p {
+  margin: 0;
+  color: #64748b;
+  font-size: 14px;
+}
+
+/* Botões principais */
+.btn-adicionar,
+.btn-salvar {
+  background: #2563eb;
+  color: #fff;
+  border: none;
+}
+
+.btn-adicionar,
+.btn-salvar,
+.btn-cancelar,
+.btn-editar,
+.btn-excluir {
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-adicionar {
+  padding: 11px 18px;
+  font-size: 14px;
+}
+
+.btn-adicionar:hover,
+.btn-salvar:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+
+/* Formulário */
+.formulario-endereco {
+  margin-bottom: 28px;
+  padding: 28px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.formulario-header {
+  margin-bottom: 24px;
+}
+
+.formulario-header h2 {
+  margin: 0 0 8px;
+  color: #1e293b;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.formulario-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.campo label {
+  color: #334155;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.campo input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px 14px;
+  background: #fff;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  outline: none;
+  color: #1e293b;
+  font-size: 14px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.campo input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.campo input::placeholder {
+  color: #94a3b8;
+}
+
+/* Ações do formulário */
+.formulario-acoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.btn-cancelar,
+.btn-salvar {
+  padding: 11px 20px;
+  font-size: 14px;
+}
+
+.btn-cancelar {
+  background: #fff;
+  color: #475569;
+  border: 1px solid #cbd5e1;
+}
+
+.btn-cancelar:hover {
+  background: #f1f5f9;
+}
+
+.btn-salvar:disabled {
+  background: #93c5fd;
+  cursor: not-allowed;
+}
+
+/* Lista de endereços */
+.enderecos-lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+/* Cartões */
+.endereco-card {
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.endereco-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+}
+
+.endereco-card-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.endereco-icone,
+.estado-icone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #eff6ff;
+  color: #2563eb;
+  border-radius: 10px;
+}
+
+.endereco-icone {
+  width: 38px;
+  height: 38px;
+  font-size: 24px;
+}
+
+.endereco-titulo {
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.endereco-card h2 {
+  margin: 0 0 10px;
+  color: #1e293b;
+  font-size: 18px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.endereco-complemento {
+  margin: 0 0 16px;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.endereco-detalhes {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 18px;
+  border-top: 1px solid #f1f5f9;
+}
+
+.endereco-detalhes p {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  color: #334155;
+  font-size: 14px;
+}
+
+.endereco-detalhes span {
+  color: #94a3b8;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+/* Ações dos cartões */
+.endereco-acoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #f1f5f9;
+}
+
+.btn-editar,
+.btn-excluir {
+  padding: 9px 16px;
+  font-size: 13px;
+}
+
+.btn-editar {
+  background: #eff6ff;
+  color: #2563eb;
+  border: 1px solid #bfdbfe;
+}
+
+.btn-editar:hover {
+  background: #2563eb;
+  color: #fff;
+  border-color: #2563eb;
+}
+
+.btn-excluir {
+  background: #fff;
+  color: #dc2626;
+  border: 1px solid #fecaca;
+}
+
+.btn-excluir:hover {
+  background: #dc2626;
+  color: #fff;
+  border-color: #dc2626;
+}
+
+/* Estados de carregamento e lista vazia */
+.estado-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 280px;
+  padding: 32px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.estado-container p {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.estado-container h2 {
+  margin: 12px 0 0;
+  color: #1e293b;
+  font-size: 18px;
+}
+
+.estado-icone {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  font-size: 30px;
+}
+
+/* Indicador de carregamento */
+.loader {
+  width: 32px;
+  height: 32px;
+  border: 3px solid #dbeafe;
+  border-top-color: #2563eb;
+  border-radius: 50%;
+  animation: girar 0.8s linear infinite;
+}
+
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  .enderecos-container {
+    padding: 20px 16px;
+  }
+
+  .enderecos-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .enderecos-header h1 {
+    font-size: 23px;
+  }
+
+  .enderecos-lista,
+  .formulario-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .formulario-endereco {
+    padding: 20px;
+  }
+
+  .formulario-acoes,
+  .endereco-acoes {
+    flex-direction: column;
+  }
+
+  .btn-cancelar,
+  .btn-salvar,
+  .btn-editar,
+  .btn-excluir {
+    width: 100%;
+  }
+}

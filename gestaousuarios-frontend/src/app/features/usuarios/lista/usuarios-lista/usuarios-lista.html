@@ -1,0 +1,102 @@
+
+<div class="usuarios-container">
+
+  <div class="usuarios-header">
+    <div>
+      <h1>Usuários cadastrados</h1>
+      <p>Consulte os usuários registrados no sistema.</p>
+    </div>
+
+    <div class="usuarios-total">
+      <span>Total de usuários</span>
+      <strong>{{ totalUsuarios  }}</strong>
+    </div>
+  </div>
+
+  @if (carregando) {
+    <div class="estado-container">
+      <mat-spinner diameter="40"></mat-spinner>
+      <p>Carregando usuários...</p>
+    </div>
+  } @else {
+
+    @if (usuarios.length > 0) {
+
+      <div class="tabela-container">
+
+        <table mat-table [dataSource]="usuarios">
+
+          <ng-container matColumnDef="id">
+            <th mat-header-cell *matHeaderCellDef>ID</th>
+            <td mat-cell *matCellDef="let usuario">
+              <span class="usuario-id" [title]="usuario.id">
+                {{ usuario.id }}
+              </span>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="nome">
+            <th mat-header-cell *matHeaderCellDef>Nome</th>
+            <td mat-cell *matCellDef="let usuario">
+              <strong class="usuario-nome">
+                {{ usuario.nome }}
+              </strong>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="email">
+            <th mat-header-cell *matHeaderCellDef>E-mail</th>
+            <td mat-cell *matCellDef="let usuario">
+              {{ usuario.email }}
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="dataCriacao">
+            <th mat-header-cell *matHeaderCellDef>Data de cadastro</th>
+            <td mat-cell *matCellDef="let usuario">
+              {{ usuario.dataCriacao | date:'dd/MM/yyyy HH:mm' }}
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="colunas"></tr>
+          <tr mat-row *matRowDef="let row; columns: colunas"></tr>
+
+        </table>
+
+      </div>
+
+            <div class="paginacao">
+
+        <button
+          type="button"
+          (click)="paginaAnterior()"
+          [disabled]="paginaAtual === 0">
+          Anterior
+        </button>
+
+        <span>
+          Página {{ paginaAtual + 1 }} de {{ totalPaginas }}
+        </span>
+
+        <button
+          type="button"
+          (click)="proximaPagina()"
+          [disabled]="paginaAtual >= totalPaginas - 1">
+          Próxima
+        </button>
+
+      </div>
+
+    } @else {
+
+      <div class="estado-container vazio">
+        <div class="estado-icone">♙</div>
+        <h2>Nenhum usuário cadastrado</h2>
+        <p>Não existem usuários para exibir no momento.</p>
+      </div>
+
+    }
+
+  }
+
+</div>

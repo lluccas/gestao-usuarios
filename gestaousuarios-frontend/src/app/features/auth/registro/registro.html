@@ -1,0 +1,83 @@
+<div class="registro-container">
+  <div class="registro-card">
+
+    <div class="registro-header">
+      <h1>Criar conta</h1>
+      <p>Preencha os dados para acessar o sistema</p>
+    </div>
+
+    <form (ngSubmit)="cadastrar()" #registroForm="ngForm">
+
+      <mat-form-field appearance="outline">
+        <mat-label>Nome completo</mat-label>
+        <input
+          matInput
+          type="text"
+          name="nome"
+          [(ngModel)]="nome"
+          placeholder="Digite seu nome"
+          required
+        />
+        <mat-icon matSuffix>person</mat-icon>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>E-mail</mat-label>
+        <input
+          matInput
+          type="email"
+          name="email"
+          [(ngModel)]="email"
+          placeholder="seu@email.com"
+          required
+          email
+        />
+        <mat-icon matSuffix>email</mat-icon>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Senha</mat-label>
+        <input
+          matInput
+          type="password"
+          name="senha"
+          [(ngModel)]="senha"
+          placeholder="Crie uma senha"
+          required
+          minlength="6"
+        />
+        <mat-icon matSuffix>lock</mat-icon>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Confirmar senha</mat-label>
+        <input
+          matInput
+          type="password"
+          name="confirmarSenha"
+          [(ngModel)]="confirmarSenha"
+          placeholder="Digite a senha novamente"
+          required
+        />
+        <mat-icon matSuffix>lock</mat-icon>
+      </mat-form-field>
+
+      <button
+        mat-flat-button
+        color="primary"
+        type="submit"
+        [disabled]="registroForm.invalid || carregando">
+
+        {{ carregando ? 'Cadastrando...' : 'Cadastrar' }}
+
+      </button>
+
+    </form>
+
+    <div class="registro-footer">
+      <span>Já possui uma conta?</span>
+      <a routerLink="/login">Entrar</a>
+    </div>
+
+  </div>
+</div>
