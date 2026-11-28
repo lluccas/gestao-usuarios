@@ -1,6 +1,7 @@
 package br.com.gestaousuarios.dominio.usuario.controller;
 
 import br.com.gestaousuarios.dominio.usuario.dto.UsuarioAtualizacaoDTO;
+import br.com.gestaousuarios.dominio.usuario.model.PerfilUsuario;
 import br.com.gestaousuarios.dominio.usuario.service.UsuarioService;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -12,6 +13,7 @@ import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
+
 
 import java.util.UUID;
 
@@ -56,14 +58,19 @@ public class UsuarioController {
         return ResponseEntity.ok(usuario);
     }
 
+
     @GetMapping
     @PreAuthorize("hasRole('ADMIN')")
-    public ResponseEntity<Page<UsuarioResponseDTO>> listar(Pageable pageable) {
+    public ResponseEntity<Page<UsuarioResponseDTO>> listar(
+            Pageable pageable,
+            @RequestParam(required = false) PerfilUsuario perfil) {
 
-        Page<UsuarioResponseDTO> usuarios = usuarioService.listar(pageable);
+        Page<UsuarioResponseDTO> usuarios =
+                usuarioService.listar(pageable, perfil);
 
         return ResponseEntity.ok(usuarios);
     }
+
 
     @PutMapping("/{id}")
     @PreAuthorize("@autorizacaoService.usuarioTemAcesso(#id)")

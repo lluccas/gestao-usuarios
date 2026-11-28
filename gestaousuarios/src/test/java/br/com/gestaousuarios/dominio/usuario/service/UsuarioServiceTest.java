@@ -5,6 +5,7 @@ import br.com.gestaousuarios.dominio.usuario.dto.UsuarioAtualizacaoDTO;
 import br.com.gestaousuarios.dominio.usuario.dto.UsuarioRequestDTO;
 import br.com.gestaousuarios.dominio.usuario.dto.UsuarioResponseDTO;
 import br.com.gestaousuarios.dominio.usuario.mapper.UsuarioMapper;
+import br.com.gestaousuarios.dominio.usuario.model.PerfilUsuario;
 import br.com.gestaousuarios.dominio.usuario.model.UsuarioEntity;
 import br.com.gestaousuarios.dominio.usuario.repository.UsuarioRepository;
 
@@ -21,6 +22,8 @@ import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.server.ResponseStatusException;
 
@@ -46,6 +49,10 @@ class UsuarioServiceTest {
     @InjectMocks
     private UsuarioService usuarioService;
 
+    @BeforeEach
+    void limparContextoDeSeguranca() {
+        SecurityContextHolder.clearContext();
+    }
 
     @Test
     void deveCadastrarUsuarioComSucesso() {
@@ -77,6 +84,7 @@ class UsuarioServiceTest {
                         null,
                         "Luccas",
                         "luccas@email.com",
+                        PerfilUsuario.USER,
                         null
                 ));
 
@@ -95,7 +103,6 @@ class UsuarioServiceTest {
         verify(usuarioRepository).save(any(UsuarioEntity.class));
         verify(usuarioMapper).toResponseDTO(usuarioSalvo);
     }
-
 
     @Test
     void deveImpedirCadastroComEmailDuplicado() {
@@ -131,7 +138,6 @@ class UsuarioServiceTest {
         verify(passwordEncoder, never()).encode(anyString());
     }
 
-
     @Test
     void deveSalvarSenhaCriptografada() {
 
@@ -160,7 +166,6 @@ class UsuarioServiceTest {
         ));
     }
 
-
     @Test
     void deveBuscarUsuarioPorIdComSucesso() {
 
@@ -176,6 +181,7 @@ class UsuarioServiceTest {
                 id,
                 "Luccas",
                 "luccas@email.com",
+                PerfilUsuario.USER,
                 null
         );
 
@@ -199,7 +205,6 @@ class UsuarioServiceTest {
         verify(usuarioRepository).findById(id);
         verify(usuarioMapper).toResponseDTO(usuario);
     }
-
 
     @Test
     void deveLancarExcecaoQuandoUsuarioNaoExistir() {
@@ -232,7 +237,6 @@ class UsuarioServiceTest {
                 .toResponseDTO(any(UsuarioEntity.class));
     }
 
-
     @Test
     void deveListarUsuariosComPaginacao() {
         /*
@@ -252,6 +256,7 @@ class UsuarioServiceTest {
                 null,
                 "Luccas",
                 "luccas@email.com",
+                PerfilUsuario.USER,
                 null
         );
 
@@ -267,7 +272,7 @@ class UsuarioServiceTest {
         // Act
 
         Page<UsuarioResponseDTO> resposta =
-                usuarioService.listar(pageable);
+                usuarioService.listar(pageable, null);
 
         /*
         List.of(usuario): lista com um usuário.
@@ -301,21 +306,38 @@ class UsuarioServiceTest {
         usuario.setNome("Luccas");
         usuario.setEmail("luccas@email.com");
         usuario.setSenha("senha-antiga");
+        usuario.setPerfil(PerfilUsuario.USER);
+
+        UsuarioEntity administrador = new UsuarioEntity();
+        administrador.setNome("Administrador");
+        administrador.setEmail("admin@email.com");
+        administrador.setPerfil(PerfilUsuario.ADMIN);
+
+        SecurityContextHolder.getContext().setAuthentication(
+                new UsernamePasswordAuthenticationToken(
+                        "admin@email.com",
+                        null
+                )
+        );
 
         UsuarioAtualizacaoDTO dados = new UsuarioAtualizacaoDTO(
                 "Luccas Torres",
                 "luccas.novo@email.com",
-                "novaSenha123"
+                "novaSenha123",
+                null
         );
 
         UsuarioResponseDTO respostaEsperada = new UsuarioResponseDTO(
                 id,
                 "Luccas Torres",
                 "luccas.novo@email.com",
+                PerfilUsuario.USER,
                 null
         );
 
         when(usuarioRepository.findById(id)).thenReturn(Optional.of(usuario));
+        when(usuarioRepository.findByEmail("admin@email.com"))
+                .thenReturn(Optional.of(administrador));
         when(usuarioRepository.existsByEmailAndIdNot("luccas.novo@email.com", id))
                 .thenReturn(false);
         when(passwordEncoder.encode("novaSenha123"))
@@ -333,6 +355,7 @@ class UsuarioServiceTest {
         assertEquals("nova-senha-criptografada", usuario.getSenha());
 
         verify(usuarioRepository).findById(id);
+        verify(usuarioRepository).findByEmail("admin@email.com");
         verify(usuarioRepository).existsByEmailAndIdNot("luccas.novo@email.com", id);
         verify(passwordEncoder).encode("novaSenha123");
         verify(usuarioMapper).toResponseDTO(usuario);
@@ -354,13 +377,27 @@ class UsuarioServiceTest {
         usuario.setNome("Luccas");
         usuario.setEmail("luccas@email.com");
 
+        UsuarioEntity administrador = new UsuarioEntity();
+        administrador.setEmail("admin@email.com");
+        administrador.setPerfil(PerfilUsuario.ADMIN);
+
+        SecurityContextHolder.getContext().setAuthentication(
+                new UsernamePasswordAuthenticationToken(
+                        "admin@email.com",
+                        null
+                )
+        );
+
         UsuarioAtualizacaoDTO dados = new UsuarioAtualizacaoDTO(
                 "Luccas Torres",
                 "outro@email.com",
-                "novaSenha123"
+                "novaSenha123",
+                null
         );
 
         when(usuarioRepository.findById(id)).thenReturn(Optional.of(usuario));
+        when(usuarioRepository.findByEmail("admin@email.com"))
+                .thenReturn(Optional.of(administrador));
         when(usuarioRepository.existsByEmailAndIdNot("outro@email.com", id))
                 .thenReturn(true);
 
@@ -373,6 +410,7 @@ class UsuarioServiceTest {
         assertEquals(HttpStatus.CONFLICT, excecao.getStatusCode());
 
         verify(usuarioRepository).findById(id);
+        verify(usuarioRepository).findByEmail("admin@email.com");
         verify(usuarioRepository).existsByEmailAndIdNot("outro@email.com", id);
         verify(usuarioRepository, never()).save(any(UsuarioEntity.class));
         verify(passwordEncoder, never()).encode(anyString());
@@ -391,6 +429,7 @@ class UsuarioServiceTest {
         UsuarioEntity usuario = new UsuarioEntity();
         usuario.setNome("Luccas");
         usuario.setEmail("luccas@email.com");
+        usuario.setPerfil(PerfilUsuario.USER);
 
         when(usuarioRepository.findById(id)).thenReturn(Optional.of(usuario));
 

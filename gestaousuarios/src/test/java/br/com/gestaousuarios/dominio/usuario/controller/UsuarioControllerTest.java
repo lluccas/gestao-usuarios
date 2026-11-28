@@ -1,7 +1,8 @@
+
 package br.com.gestaousuarios.dominio.usuario.controller;
 
 import br.com.gestaousuarios.dominio.usuario.service.UsuarioService;
-
+import br.com.gestaousuarios.dominio.usuario.model.PerfilUsuario;
 import br.com.gestaousuarios.infra.security.JwtService;
 import br.com.gestaousuarios.infra.security.UsuarioDetailsService;
 import org.junit.jupiter.api.Test;
@@ -14,6 +15,7 @@ import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+
 import br.com.gestaousuarios.dominio.usuario.dto.UsuarioRequestDTO;
 import br.com.gestaousuarios.dominio.usuario.dto.UsuarioResponseDTO;
 import org.springframework.http.MediaType;
@@ -68,6 +70,7 @@ class UsuarioControllerTest {
                 UUID.randomUUID(),
                 "Luccas",
                 "luccas@email.com",
+                PerfilUsuario.USER,
                 null
         );
 
@@ -87,6 +90,7 @@ class UsuarioControllerTest {
                 .andExpect(jsonPath("$.nome").value("Luccas"))
                 .andExpect(jsonPath("$.email").value("luccas@email.com"))
                 .andExpect(jsonPath("$.senha").doesNotExist());
+
     }
 
     @Test
@@ -130,6 +134,7 @@ class UsuarioControllerTest {
                 id,
                 "Luccas",
                 "luccas@email.com",
+                PerfilUsuario.USER,
                 null
         );
 
@@ -159,6 +164,7 @@ class UsuarioControllerTest {
                 UUID.randomUUID(),
                 "Luccas",
                 "luccas@email.com",
+                PerfilUsuario.USER,
                 null
         );
 
@@ -168,7 +174,7 @@ class UsuarioControllerTest {
                 1
         );
 
-        when(usuarioService.listar(any())).thenReturn(pagina);
+        when(usuarioService.listar(any(), eq(null))).thenReturn(pagina);
 
         // Act e Assert
         mockMvc.perform(get("/api/usuarios")
@@ -182,7 +188,7 @@ class UsuarioControllerTest {
                 .andExpect(jsonPath("$.totalPages").value(1))
                 .andExpect(jsonPath("$.size").value(5));
 
-        verify(usuarioService).listar(any());
+        verify(usuarioService).listar(any(), eq(null));
     }
 
     @Test
@@ -201,6 +207,7 @@ class UsuarioControllerTest {
                 id,
                 "Luccas Torres",
                 "luccas.novo@email.com",
+                PerfilUsuario.USER,
                 null
         );
 

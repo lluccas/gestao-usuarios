@@ -4,14 +4,94 @@
   <div class="usuarios-header">
     <div>
       <h1>Usuários cadastrados</h1>
-      <p>Consulte os usuários registrados no sistema.</p>
+      <p>Consulte e gerencie os usuários registrados no sistema.</p>
     </div>
 
     <div class="usuarios-total">
       <span>Total de usuários</span>
-      <strong>{{ totalUsuarios  }}</strong>
+      <strong>{{ totalUsuarios }}</strong>
     </div>
   </div>
+
+  <div class="filtro-perfil">
+    <label for="filtroPerfil">Filtrar por perfil:</label>
+
+    <select
+      id="filtroPerfil"
+      name="filtroPerfil"
+      [(ngModel)]="filtroPerfil"
+      (change)="paginaAtual = 0; carregarUsuarios()">
+      <option value="">Todos</option>
+      <option value="ADMIN">Administradores</option>
+      <option value="USER">Usuários</option>
+    </select>
+  </div>
+
+  <div class="usuarios-acoes">
+    <a routerLink="/dashboard" class="botao-voltar">
+      Voltar ao Dashboard
+    </a>
+  </div>
+
+  @if (usuarioEmEdicao) {
+    <div class="formulario-edicao">
+      <h2>Editar usuário</h2>
+
+      <form (ngSubmit)="salvarEdicao()">
+
+        <div class="campo-edicao">
+          <label for="nome">Nome</label>
+          <input
+            id="nome"
+            type="text"
+            name="nome"
+            [(ngModel)]="dadosEdicao.nome"
+            required
+            maxlength="150">
+        </div>
+
+        <div class="campo-edicao">
+          <label for="email">E-mail</label>
+          <input
+            id="email"
+            type="email"
+            name="email"
+            [(ngModel)]="dadosEdicao.email"
+            required
+            maxlength="150">
+        </div>
+
+        <div class="campo-edicao">
+          <label for="perfil">Perfil de acesso</label>
+          <select
+            id="perfil"
+            name="perfil"
+            [(ngModel)]="dadosEdicao.perfil"
+            required>
+            <option value="USER">Usuário</option>
+            <option value="ADMIN">Administrador</option>
+          </select>
+        </div>
+
+        <div class="botoes-edicao">
+          <button
+            type="submit"
+            [disabled]="salvando">
+            {{ salvando ? 'Salvando...' : 'Salvar alterações' }}
+          </button>
+
+          <button
+            type="button"
+            class="botao-cancelar"
+            (click)="cancelarEdicao()"
+            [disabled]="salvando">
+            Cancelar
+          </button>
+        </div>
+
+      </form>
+    </div>
+  }
 
   @if (carregando) {
     <div class="estado-container">
@@ -51,10 +131,41 @@
             </td>
           </ng-container>
 
+          <ng-container matColumnDef="perfil">
+            <th mat-header-cell *matHeaderCellDef>Perfil</th>
+            <td mat-cell *matCellDef="let usuario">
+              {{ usuario.perfil === 'ADMIN' ? 'Administrador' : 'Usuário' }}
+            </td>
+          </ng-container>
+
           <ng-container matColumnDef="dataCriacao">
             <th mat-header-cell *matHeaderCellDef>Data de cadastro</th>
             <td mat-cell *matCellDef="let usuario">
               {{ usuario.dataCriacao | date:'dd/MM/yyyy HH:mm' }}
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="acoes">
+            <th mat-header-cell *matHeaderCellDef>Ações</th>
+            <td mat-cell *matCellDef="let usuario">
+
+              <div class="botoes-tabela">
+                <button
+                  type="button"
+                  class="botao-editar"
+                  (click)="iniciarEdicao(usuario)">
+                  Editar
+                </button>
+
+                <button
+                  type="button"
+                  class="botao-excluir"
+                  (click)="excluirUsuario(usuario)"
+                  [disabled]="excluindoId !== null">
+                  {{ excluindoId === usuario.id ? 'Excluindo...' : 'Excluir' }}
+                </button>
+              </div>
+
             </td>
           </ng-container>
 
@@ -65,7 +176,7 @@
 
       </div>
 
-            <div class="paginacao">
+      <div class="paginacao">
 
         <button
           type="button"
@@ -74,9 +185,15 @@
           Anterior
         </button>
 
-        <span>
-          Página {{ paginaAtual + 1 }} de {{ totalPaginas }}
-        </span>
+        @for (pagina of paginas; track pagina) {
+          <button
+            type="button"
+            class="botao-pagina"
+            [class.pagina-ativa]="paginaAtual + 1 === pagina"
+            (click)="irParaPagina(pagina)">
+            {{ pagina }}
+          </button>
+        }
 
         <button
           type="button"
@@ -84,6 +201,29 @@
           [disabled]="paginaAtual >= totalPaginas - 1">
           Próxima
         </button>
+
+        <div class="ir-para-pagina">
+          <label for="paginaDigitada">Ir para:</label>
+
+          <input
+            id="paginaDigitada"
+            type="number"
+            min="1"
+            [max]="totalPaginas"
+            [(ngModel)]="paginaDigitada"
+            (keyup.enter)="irParaPaginaDigitada()"
+            placeholder="Nº">
+
+          <button
+            type="button"
+            (click)="irParaPaginaDigitada()">
+            Ir
+          </button>
+        </div>
+
+        <span>
+          Página {{ paginaAtual + 1 }} de {{ totalPaginas }}
+        </span>
 
       </div>
 

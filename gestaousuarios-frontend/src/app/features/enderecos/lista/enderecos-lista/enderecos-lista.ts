@@ -7,10 +7,11 @@ import { EnderecoService } from '../../../../core/services/endereco';
 import { NotificationService } from '../../../../core/services/notification';
 
 import { EnderecoRequest, EnderecoResponse } from '../../../../shared/models/endereco.model';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-enderecos-lista',
-  imports: [FormsModule],
+  imports: [FormsModule, RouterLink],
   templateUrl: './enderecos-lista.html',
   styleUrl: './enderecos-lista.css',
 })

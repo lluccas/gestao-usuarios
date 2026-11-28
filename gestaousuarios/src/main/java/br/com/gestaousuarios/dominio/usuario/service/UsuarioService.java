@@ -1,15 +1,19 @@
+
 package br.com.gestaousuarios.dominio.usuario.service;
 
 import br.com.gestaousuarios.dominio.usuario.dto.UsuarioAtualizacaoDTO;
 import br.com.gestaousuarios.dominio.usuario.dto.UsuarioRequestDTO;
 import br.com.gestaousuarios.dominio.usuario.dto.UsuarioResponseDTO;
 import br.com.gestaousuarios.dominio.usuario.mapper.UsuarioMapper;
+import br.com.gestaousuarios.dominio.usuario.model.PerfilUsuario;
 import br.com.gestaousuarios.dominio.usuario.model.UsuarioEntity;
 import br.com.gestaousuarios.dominio.usuario.repository.UsuarioRepository;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -68,11 +72,21 @@ public class UsuarioService {
         return usuarioMapper.toResponseDTO(usuario);
     }
 
-    @Transactional(readOnly = true)
-    public Page<UsuarioResponseDTO> listar(Pageable pageable) {
 
-        return usuarioRepository.findAll(pageable)
-                .map(usuarioMapper::toResponseDTO);
+    @Transactional(readOnly = true)
+    public Page<UsuarioResponseDTO> listar(
+            Pageable pageable,
+            PerfilUsuario perfil) {
+
+        Page<UsuarioEntity> usuarios;
+
+        if (perfil == null) {
+            usuarios = usuarioRepository.findAll(pageable);
+        } else {
+            usuarios = usuarioRepository.findByPerfil(perfil, pageable);
+        }
+
+        return usuarios.map(usuarioMapper::toResponseDTO);
     }
 
     @Transactional
@@ -83,6 +97,18 @@ public class UsuarioService {
                         HttpStatus.NOT_FOUND,
                         "Usuário não encontrado."
                 ));
+
+        UsuarioEntity usuarioAutenticado = buscarUsuarioAutenticado();
+
+        boolean administrador =
+                usuarioAutenticado.getPerfil() == PerfilUsuario.ADMIN;
+
+        if (dados.perfil() != null && !administrador) {
+            throw new ResponseStatusException(
+                    HttpStatus.FORBIDDEN,
+                    "Somente administradores podem alterar perfis."
+            );
+        }
 
         if (usuarioRepository.existsByEmailAndIdNot(dados.email(), id)) {
             throw new ResponseStatusException(
@@ -98,6 +124,21 @@ public class UsuarioService {
             usuario.setSenha(passwordEncoder.encode(dados.senha()));
         }
 
+        if (administrador && dados.perfil() != null) {
+
+            if (usuario.getPerfil() == PerfilUsuario.ADMIN
+                    && dados.perfil() == PerfilUsuario.USER
+                    && usuarioRepository.countByPerfil(PerfilUsuario.ADMIN) <= 1) {
+
+                throw new ResponseStatusException(
+                        HttpStatus.CONFLICT,
+                        "Não é possível rebaixar o último administrador."
+                );
+            }
+
+            usuario.setPerfil(dados.perfil());
+        }
+
         return usuarioMapper.toResponseDTO(usuario);
     }
 
@@ -109,6 +150,15 @@ public class UsuarioService {
                         HttpStatus.NOT_FOUND,
                         "Usuário não encontrado."
                 ));
+
+        if (usuario.getPerfil() == PerfilUsuario.ADMIN
+                && usuarioRepository.countByPerfil(PerfilUsuario.ADMIN) <= 1) {
+
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "Não é possível excluir o último administrador."
+            );
+        }
 
         usuarioRepository.delete(usuario);
     }
@@ -122,5 +172,16 @@ public class UsuarioService {
                 ));
 
         return usuarioMapper.toResponseDTO(usuario);
+    }
+
+    private UsuarioEntity buscarUsuarioAutenticado() {
+
+        Authentication authentication =
+                SecurityContextHolder.getContext().getAuthentication();
+
+        return usuarioRepository.findByEmail(authentication.getName())
+                .orElseThrow(() -> new UsernameNotFoundException(
+                        "Usuário autenticado não encontrado."
+                ));
     }
 }

@@ -1,13 +1,24 @@
+
+export type PerfilUsuario = 'ADMIN' | 'USER';
+
 export interface UsuarioRequest {
   nome: string;
   email: string;
   senha: string;
 }
 
+export interface UsuarioAtualizacao {
+  nome: string;
+  email: string;
+  senha?: string | null;
+  perfil?: PerfilUsuario;
+}
+
 export interface UsuarioResponse {
   id: string;
   nome: string;
   email: string;
+  perfil: PerfilUsuario;
   dataCriacao: string;
 }
 

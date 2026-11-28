@@ -2,12 +2,7 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
-
-import {
-  UsuarioRequest,
-  UsuarioResponse,
-  PaginaResponse
-} from '../../shared/models/usuario.model';
+import { UsuarioRequest, UsuarioAtualizacao, UsuarioResponse, PaginaResponse, PerfilUsuario} from '../../shared/models/usuario.model';
 
 @Injectable({
   providedIn: 'root'
@@ -25,14 +20,36 @@ export class UsuarioService {
     );
   }
 
-  listar(pagina: number = 0, tamanho: number = 10): Observable<PaginaResponse<UsuarioResponse>> {
-    const params = new HttpParams()
+  listar(
+    pagina: number = 0,
+    tamanho: number = 10,
+    perfil?: PerfilUsuario
+  ): Observable<PaginaResponse<UsuarioResponse>> {
+
+    let params = new HttpParams()
       .set('page', pagina)
       .set('size', tamanho);
+
+    if (perfil) {
+      params = params.set('perfil', perfil);
+    }
 
     return this.http.get<PaginaResponse<UsuarioResponse>>(
       this.apiUrl,
       { params }
+    );
+  }
+  
+  atualizar(id: string, dados: UsuarioAtualizacao): Observable<UsuarioResponse> {
+    return this.http.put<UsuarioResponse>(
+      `${this.apiUrl}/${id}`,
+      dados
+    );
+  }
+
+  excluir(id: string): Observable<void> {
+    return this.http.delete<void>(
+      `${this.apiUrl}/${id}`
     );
   }
 
