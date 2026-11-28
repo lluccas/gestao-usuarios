@@ -1,54 +1,129 @@
 # Gestão de Usuários
 
-Sistema web full stack para gerenciamento de usuários e endereços, desenvolvido com **Java, Spring Boot e Angular**.
+<p align="center">
+  <img src="https://img.shields.io/badge/Java-25-orange?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java 25">
+  <img src="https://img.shields.io/badge/Spring%20Boot-4.0.10-6DB33F?style=for-the-badge&logo=springboot&logoColor=white" alt="Spring Boot">
+  <img src="https://img.shields.io/badge/Angular-21-DD0031?style=for-the-badge&logo=angular&logoColor=white" alt="Angular 21">
+  <img src="https://img.shields.io/badge/TypeScript-5.9-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript">
+  <img src="https://img.shields.io/badge/PostgreSQL-Database-4169E1?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL">
+</p>
 
-A aplicação conta com autenticação baseada em JWT, controle de acesso por perfil e integração com o serviço ViaCEP para consulta de endereços.
+<p align="center">
+  <strong>Aplicação Full Stack para gerenciamento de usuários e endereços, com autenticação JWT, controle de acesso por perfil e gerenciamento do próprio perfil.</strong>
+</p>
+
+<p align="center">
+  <a href="#sobre-o-projeto">Sobre</a> •
+  <a href="#funcionalidades">Funcionalidades</a> •
+  <a href="#tecnologias">Tecnologias</a> •
+  <a href="#arquitetura">Arquitetura</a> •
+  <a href="#executando-o-projeto">Instalação</a> •
+  <a href="#testes">Testes</a> •
+  <a href="#api-rest">API</a>
+</p>
+
+---
+
+## Sobre o projeto
+
+O **Gestão de Usuários** é uma aplicação web Full Stack desenvolvida para demonstrar a construção de um sistema de gerenciamento de usuários e endereços, utilizando tecnologias do ecossistema Java e Angular.
+
+O projeto possui uma API REST desenvolvida com Spring Boot e um frontend desenvolvido com Angular, integrados a um banco de dados PostgreSQL.
+
+A aplicação implementa autenticação baseada em JWT, controle de acesso por perfil e operações de gerenciamento de dados, considerando diferentes níveis de permissão.
+
+Também permite que usuários autenticados consultem e atualizem seus próprios dados por meio da funcionalidade **Meu Perfil**, respeitando as regras de segurança da aplicação.
 
 ## Funcionalidades
 
-- Cadastro e autenticação de usuários.
-- Autenticação e autorização com JWT.
-- Criptografia de senhas utilizando BCrypt.
-- Controle de acesso por perfil: `ADMIN` e `USER`.
-- Cadastro, consulta, atualização e gerenciamento de usuários.
-- Gerenciamento de endereços vinculados aos usuários.
-- Consulta de CEP por meio da integração com a API ViaCEP.
-- Proteção de rotas no frontend.
-- Paginação na listagem de usuários.
-- Tratamento global de exceções na API.
-- Testes automatizados no backend e frontend.
+### Autenticação e segurança
 
-## Tecnologias utilizadas
+- Cadastro e autenticação de usuários.
+- Autenticação baseada em JWT.
+- Criptografia de senhas com BCrypt.
+- Controle de acesso por perfil: `ADMIN` e `USER`.
+- Proteção de rotas no frontend.
+- Autorização de operações no backend.
+- Validação de acesso aos recursos de cada usuário.
+
+### Gerenciamento de usuários
+
+- Cadastro de usuários.
+- Consulta dos dados do usuário autenticado.
+- Listagem de usuários com paginação.
+- Filtro por perfil: todos, administradores ou usuários comuns.
+- Atualização de nome e e-mail.
+- Alteração de perfil de acesso por administrador.
+- Exclusão de usuários.
+- Restrições para preservar a existência de pelo menos um administrador.
+
+### Meu Perfil
+
+- Consulta dos dados da conta autenticada.
+- Atualização do próprio nome e e-mail.
+- Alteração de senha com armazenamento protegido por BCrypt.
+- Validação de e-mail duplicado.
+- Disponível para usuários com perfil `ADMIN` e `USER`.
+- Restrição de alteração do próprio perfil de acesso.
+
+### Gerenciamento de endereços
+
+- Cadastro de endereços.
+- Consulta de endereços vinculados à conta.
+- Atualização de endereços.
+- Exclusão de endereços.
+- Consulta automática de CEP por meio da integração com a API ViaCEP.
+
+### Experiência e interface
+
+- Interface responsiva.
+- Componentes Angular Material.
+- Feedback visual das operações.
+- Notificações de sucesso e erro.
+- Paginação com navegação entre páginas.
+- Formulários de cadastro e edição com validação.
+
+## Tecnologias
 
 ### Backend
 
-- Java 25
-- Spring Boot 4.0.10
-- Spring Security
-- Spring Data JPA
-- Hibernate
-- PostgreSQL
-- JWT
-- BCrypt
-- Maven
-- JUnit e Mockito
-- MapStruct
+| Tecnologia | Utilização |
+|---|---|
+| Java 25 | Linguagem de programação |
+| Spring Boot 4.0.10 | Estrutura principal da aplicação |
+| Spring Security | Autenticação e autorização |
+| Spring Data JPA | Persistência de dados |
+| Hibernate | Mapeamento objeto-relacional |
+| PostgreSQL | Banco de dados |
+| JWT | Autenticação baseada em tokens |
+| BCrypt | Criptografia de senhas |
+| MapStruct | Mapeamento entre objetos |
+| Bean Validation | Validação de dados |
+| Maven | Gerenciamento de dependências |
+| JUnit e Mockito | Testes automatizados |
 
 ### Frontend
 
-- Angular 21
-- TypeScript
-- Angular Material
-- RxJS
-- HTML5 e CSS3
-- ngx-toastr
-- npm
+| Tecnologia | Utilização |
+|---|---|
+| Angular 21 | Framework frontend |
+| TypeScript | Linguagem de programação |
+| Angular Material | Componentes de interface |
+| RxJS | Programação reativa |
+| HTML5 | Estrutura das páginas |
+| CSS3 | Estilização |
+| ngx-toastr | Notificações |
+| Vitest | Testes automatizados |
+| npm | Gerenciamento de dependências |
 
-## Estrutura do projeto
+## Arquitetura
+
+O projeto está dividido em duas aplicações independentes, integradas por meio de uma API REST.
 
 ```text
 gestao-usuarios/
-├── gestaousuarios/                 # Backend - Spring Boot
+│
+├── gestaousuarios/
 │   ├── src/
 │   │   ├── main/
 │   │   │   ├── java/
@@ -68,7 +143,7 @@ gestao-usuarios/
 │   ├── mvnw
 │   └── mvnw.cmd
 │
-├── gestaousuarios-frontend/        # Frontend - Angular
+├── gestaousuarios-frontend/
 │   ├── src/
 │   │   └── app/
 │   │       ├── core/
@@ -80,7 +155,28 @@ gestao-usuarios/
 └── README.md
 ```
 
-## Instalação e execução
+### Organização do backend
+
+A aplicação segue uma organização por domínio, separando responsabilidades:
+
+- **Controller:** recebe as requisições HTTP e retorna as respostas.
+- **Service:** concentra as regras de negócio.
+- **Repository:** realiza o acesso aos dados.
+- **DTO:** define os objetos utilizados na comunicação da API.
+- **Entity:** representa as entidades persistidas no banco.
+- **Mapper:** realiza a conversão entre entidades e DTOs.
+- **Security:** concentra os mecanismos de autenticação e autorização.
+- **Handlers:** centraliza o tratamento de exceções.
+
+### Organização do frontend
+
+A aplicação utiliza uma estrutura organizada por responsabilidades:
+
+- **Core:** serviços e recursos compartilhados pela aplicação, incluindo autenticação e comunicação com a API.
+- **Features:** funcionalidades organizadas por domínio, como autenticação, usuários, endereços e dashboard.
+- **Shared:** modelos e recursos reutilizáveis entre diferentes funcionalidades.
+
+## Executando o projeto
 
 As instruções abaixo consideram um ambiente Windows com PowerShell.
 
@@ -88,15 +184,15 @@ As instruções abaixo consideram um ambiente Windows com PowerShell.
 
 Instale e configure:
 
-- **Java JDK 25** ou compatível com a versão definida no projeto.
-- **Node.js** em versão compatível com Angular 21.
-- **npm 11.6.2** ou versão compatível.
-- **PostgreSQL**.
-- **Git**.
+- Java JDK 25.
+- Node.js compatível com Angular 21.
+- npm 11.6.2 ou compatível.
+- PostgreSQL.
+- Git.
 
-O Maven não precisa ser instalado separadamente, pois o backend possui Maven Wrapper (`mvnw`).
+O Maven não precisa ser instalado separadamente, pois o backend possui Maven Wrapper.
 
-Confira as instalações:
+Verifique as instalações:
 
 ```powershell
 java -version
@@ -109,50 +205,54 @@ git --version
 
 ```powershell
 git clone https://github.com/lluccas/gestao-usuarios.git
+
 cd gestao-usuarios
 ```
 
 ### 3. Configurar o banco de dados
 
-Inicie o PostgreSQL e crie o banco utilizado pela aplicação:
+Inicie o PostgreSQL e crie o banco:
 
 ```sql
 CREATE DATABASE gestao_usuarios;
 ```
 
-A configuração padrão da aplicação utiliza:
+Configuração utilizada:
 
-| Propriedade | Valor padrão |
+| Propriedade | Valor |
 |---|---|
-| Banco de dados | `gestao_usuarios` |
-| Host | `localhost` |
-| Porta | `5432` |
-| Usuário | `postgres` |
+| Banco | gestao_usuarios |
+| Host | localhost |
+| Porta | 5432 |
+| Usuário padrão | postgres |
 
-Se necessário, ajuste os valores conforme a configuração local do PostgreSQL.
+Caso necessário, ajuste as configurações conforme seu ambiente.
 
-### 4. Configurar as variáveis de ambiente do backend
+### 4. Configurar as variáveis de ambiente
 
-O backend utiliza variáveis de ambiente para proteger as credenciais do banco de dados e a chave de assinatura dos tokens JWT.
+O backend utiliza variáveis de ambiente para configurar a conexão com o banco de dados e a chave de assinatura dos tokens JWT.
 
-No PowerShell, configure as variáveis no terminal em que o backend será executado:
+No PowerShell:
 
 ```powershell
 $env:DB_URL="jdbc:postgresql://localhost:5432/gestao_usuarios"
+
 $env:DB_USERNAME="postgres"
+
 $env:DB_PASSWORD="sua_senha_do_postgresql"
-$env:JWT_SECRET="substitua_por_uma_chave_aleatoria_com_pelo_menos_32_caracteres"
+
+$env:JWT_SECRET="sua_chave_secreta_com_pelo_menos_32_caracteres"
 ```
 
 Substitua os valores de exemplo pelos dados do seu ambiente.
 
-**Importante:** essas variáveis ficam disponíveis apenas na sessão atual do PowerShell. Se abrir outro terminal para iniciar o backend, configure-as novamente.
+**Importante:** as variáveis configuradas dessa forma ficam disponíveis somente na sessão atual do PowerShell. Ao abrir outro terminal, será necessário configurá-las novamente.
 
-Não compartilhe credenciais reais nem publique chaves JWT no repositório.
+Nunca publique senhas ou chaves JWT reais no repositório.
 
 ### 5. Executar o backend
 
-No terminal configurado com as variáveis de ambiente:
+Em um terminal com as variáveis de ambiente configuradas:
 
 ```powershell
 cd gestaousuarios
@@ -170,17 +270,15 @@ Para iniciar a API:
 .\mvnw.cmd spring-boot:run
 ```
 
-Por padrão, a API Spring Boot ficará disponível em:
+A API estará disponível em:
 
 ```text
 http://localhost:8080
 ```
 
-O Hibernate está configurado para atualizar a estrutura do banco de dados automaticamente durante a execução (`ddl-auto=update`).
-
 ### 6. Executar o frontend
 
-Abra outro terminal na pasta raiz do projeto e execute:
+Abra outro terminal:
 
 ```powershell
 cd gestaousuarios-frontend
@@ -192,21 +290,23 @@ Instale as dependências:
 npm install
 ```
 
-Inicie a aplicação Angular:
+Inicie a aplicação:
 
 ```powershell
 npm start
 ```
 
-Acesse pelo navegador:
+Acesse:
 
 ```text
 http://localhost:4200
 ```
 
-Mantenha o backend e o PostgreSQL em execução enquanto utilizar o frontend.
+Mantenha o PostgreSQL e o backend em execução enquanto utilizar o frontend.
 
 ## Testes
+
+O projeto possui testes automatizados para validar o comportamento das aplicações.
 
 ### Backend
 
@@ -216,6 +316,8 @@ Na pasta `gestaousuarios`:
 .\mvnw.cmd clean test
 ```
 
+Tecnologias utilizadas: JUnit e Mockito.
+
 ### Frontend
 
 Na pasta `gestaousuarios-frontend`:
@@ -224,39 +326,98 @@ Na pasta `gestaousuarios-frontend`:
 npm test -- --watch=false
 ```
 
-Para gerar a versão de produção do frontend:
+Tecnologia utilizada: Vitest, por meio da configuração de testes do Angular.
+
+### Build de produção
+
+Para verificar a compilação do frontend:
 
 ```powershell
 npm run build
 ```
 
-## Principais endpoints da API
+## API REST
+
+A comunicação entre frontend e backend é realizada por meio de endpoints REST.
+
+### Autenticação
 
 | Método | Endpoint | Descrição |
 |---|---|---|
-| POST | `/api/auth/login` | Autenticação |
-| POST | `/api/usuarios` | Cadastro de usuário |
-| GET | `/api/usuarios` | Listagem de usuários |
-| GET | `/api/usuarios/me` | Consulta do usuário autenticado |
-| GET | `/api/usuarios/{usuarioId}/enderecos` | Listagem de endereços de um usuário |
+| POST | `/api/auth/login` | Autenticação do usuário |
 
-Os endpoints protegidos exigem autenticação por token JWT e respeitam as permissões definidas para cada perfil.
+### Usuários
+
+| Método | Endpoint | Descrição |
+|---|---|---|
+| POST | `/api/usuarios` | Cadastro de usuário |
+| GET | `/api/usuarios/me` | Consulta do usuário autenticado |
+| PUT | `/api/usuarios/me` | Atualização do próprio perfil |
+| GET | `/api/usuarios` | Listagem paginada de usuários |
+| GET | `/api/usuarios/{id}` | Consulta de usuário por identificador |
+| PUT | `/api/usuarios/{id}` | Atualização de usuário |
+| DELETE | `/api/usuarios/{id}` | Exclusão de usuário |
+
+A listagem permite paginação e filtro por perfil.
+
+Exemplo:
+
+```http
+GET /api/usuarios?page=0&size=10&perfil=ADMIN
+```
+
+### Endereços
+
+Os endereços são vinculados aos usuários e gerenciados por meio dos endpoints do domínio de endereços.
+
+A aplicação também utiliza a API ViaCEP para consulta de informações a partir do CEP informado.
+
+**Autorização:** os endpoints protegidos exigem autenticação por token JWT e respeitam as permissões de cada perfil.
 
 ## Segurança
 
-- Autenticação baseada em JWT.
-- Senhas armazenadas com BCrypt.
-- Controle de acesso por perfil de usuário.
+A aplicação implementa mecanismos para proteger os dados e controlar o acesso às funcionalidades:
+
+- Autenticação com JWT.
+- Senhas armazenadas utilizando BCrypt.
+- Autorização baseada em perfis.
 - Proteção de endpoints com Spring Security.
-- Validação de acesso aos recursos de cada usuário.
-- Credenciais e chave JWT configuradas por variáveis de ambiente.
+- Validação de acesso aos recursos dos usuários.
+- Validação dos dados recebidos pela API.
+- Tratamento centralizado de exceções.
+- Configuração de credenciais por variáveis de ambiente.
 
-## Objetivo do projeto
+## Objetivo e conhecimentos demonstrados
 
-Projeto desenvolvido para praticar e demonstrar conhecimentos em desenvolvimento Full Stack, construção de APIs REST, arquitetura em camadas, autenticação e autorização, integração com banco de dados, consumo de serviços externos e testes automatizados.
+Este projeto foi desenvolvido com o objetivo de praticar e demonstrar conhecimentos em desenvolvimento Full Stack, principalmente no ecossistema Java e Angular.
+
+Entre os principais conceitos aplicados estão:
+
+- Desenvolvimento de APIs REST.
+- Arquitetura em camadas e organização por domínio.
+- Programação orientada a objetos.
+- Injeção de dependências.
+- Persistência de dados com JPA e Hibernate.
+- Autenticação e autorização com Spring Security e JWT.
+- Controle de acesso baseado em perfis.
+- Integração entre aplicações frontend e backend.
+- Consumo de serviços externos.
+- Paginação e filtros no backend.
+- Validação e tratamento de exceções.
+- Testes automatizados.
 
 ## Autor
 
 **Luccas Torres**
 
-[GitHub](https://github.com/lluccas)
+Desenvolvedor de Software | Java | Spring Boot | Angular
+
+[![GitHub](https://img.shields.io/badge/GitHub-lluccas-181717?style=for-the-badge&logo=github)](https://github.com/lluccas)
+
+[Repositório do projeto](https://github.com/lluccas/gestao-usuarios)
+
+---
+
+<p align="center">
+  Desenvolvido com Java, Spring Boot, Angular e PostgreSQL.
+</p>
