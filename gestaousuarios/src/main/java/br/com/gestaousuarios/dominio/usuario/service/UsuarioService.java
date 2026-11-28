@@ -19,6 +19,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import br.com.gestaousuarios.dominio.usuario.dto.MeuPerfilAtualizacaoDTO;
 
 import java.util.UUID;
 
@@ -183,5 +184,35 @@ public class UsuarioService {
                 .orElseThrow(() -> new UsernameNotFoundException(
                         "Usuário autenticado não encontrado."
                 ));
+    }
+
+    @Transactional
+    public UsuarioResponseDTO atualizarMeuPerfil(MeuPerfilAtualizacaoDTO dados) {
+        /*
+        buscarUsuarioAutenticado(): identifica quem está logado pelo JWT.
+        existsByEmailAndIdNot(): impede utilizar o e-mail de outra pessoa.
+        setNome() e setEmail(): atualizam os dados pessoais.
+        passwordEncoder.encode(): criptografa a nova senha com BCrypt.
+        Não alteramos o perfil do usuário.
+        */
+        UsuarioEntity usuario = buscarUsuarioAutenticado();
+
+        if (usuarioRepository.existsByEmailAndIdNot(
+                dados.email(), usuario.getId())) {
+
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "Este e-mail já está sendo utilizado por outro usuário."
+            );
+        }
+
+        usuario.setNome(dados.nome());
+        usuario.setEmail(dados.email());
+
+        if (dados.senha() != null && !dados.senha().isBlank()) {
+            usuario.setSenha(passwordEncoder.encode(dados.senha()));
+        }
+
+        return usuarioMapper.toResponseDTO(usuario);
     }
 }

@@ -13,6 +13,7 @@ import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
+import br.com.gestaousuarios.dominio.usuario.dto.MeuPerfilAtualizacaoDTO;
 
 
 import java.util.UUID;
@@ -35,6 +36,19 @@ public class UsuarioController {
         UsuarioResponseDTO usuario = usuarioService.buscarPorEmail(
                 authentication.getName()
         );
+
+        return ResponseEntity.ok(usuario);
+    }
+
+    @PutMapping("/me")
+    @PreAuthorize("isAuthenticated()")
+    public ResponseEntity<UsuarioResponseDTO> atualizarMeuPerfil(
+            /*O endpoint /me não recebe ID. Isso é importante porque o backend identifica
+                o usuário pela autenticação, evitando que alguém tente atualizar a conta de outra pessoa.*/
+            @Valid @RequestBody MeuPerfilAtualizacaoDTO dados) {
+
+        UsuarioResponseDTO usuario =
+                usuarioService.atualizarMeuPerfil(dados);
 
         return ResponseEntity.ok(usuario);
     }

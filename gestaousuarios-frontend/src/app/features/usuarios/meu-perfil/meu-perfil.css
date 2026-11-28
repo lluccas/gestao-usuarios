@@ -1,0 +1,86 @@
+
+.perfil-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px 20px;
+  min-height: 100vh;
+  background-color: #f5f6fa;
+}
+
+.perfil-card {
+  width: 100%;
+  max-width: 550px;
+  padding: 32px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+.perfil-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.perfil-header mat-icon {
+  font-size: 48px;
+  width: 48px;
+  height: 48px;
+  color: #3f51b5;
+}
+
+.perfil-header h2 {
+  margin: 12px 0 8px;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.perfil-header p {
+  margin: 0;
+  color: #666666;
+}
+
+.perfil-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.perfil-card mat-form-field {
+  width: 100%;
+}
+
+.perfil-acoes {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.perfil-acoes button {
+  min-height: 44px;
+}
+
+.mensagem-carregamento {
+  text-align: center;
+  padding: 30px 0;
+  color: #666666;
+}
+
+@media (max-width: 600px) {
+  .perfil-container {
+    padding: 20px 12px;
+  }
+
+  .perfil-card {
+    padding: 24px 18px;
+  }
+
+  .perfil-acoes {
+    flex-direction: column-reverse;
+  }
+
+  .perfil-acoes button {
+    width: 100%;
+  }
+}

@@ -2,7 +2,7 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { UsuarioRequest, UsuarioAtualizacao, UsuarioResponse, PaginaResponse, PerfilUsuario} from '../../shared/models/usuario.model';
+import { UsuarioRequest, UsuarioAtualizacao, MeuPerfilAtualizacao, UsuarioResponse, PaginaResponse, PerfilUsuario} from '../../shared/models/usuario.model';
 
 @Injectable({
   providedIn: 'root'
@@ -56,6 +56,13 @@ export class UsuarioService {
   buscarUsuarioAutenticado(): Observable<UsuarioResponse> {
     return this.http.get<UsuarioResponse>(
       `${this.apiUrl}/me`
+    );
+  }
+
+  atualizarMeuPerfil(dados: MeuPerfilAtualizacao): Observable<UsuarioResponse> {
+    return this.http.put<UsuarioResponse>(
+      `${this.apiUrl}/me`,
+      dados
     );
   }
 

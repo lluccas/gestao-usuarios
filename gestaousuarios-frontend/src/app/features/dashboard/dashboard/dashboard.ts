@@ -43,4 +43,8 @@ export class Dashboard {
 
     this.router.navigate(['/login']);
   }
+
+  acessarMeuPerfil(): void {
+    this.router.navigate(['/meu-perfil']);
+  }
 }

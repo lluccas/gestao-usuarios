@@ -26,6 +26,7 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.server.ResponseStatusException;
+import br.com.gestaousuarios.dominio.usuario.dto.MeuPerfilAtualizacaoDTO;
 
 import java.util.List;
 import java.util.Optional;
@@ -464,4 +465,156 @@ class UsuarioServiceTest {
         verify(usuarioRepository).findById(id);
         verify(usuarioRepository, never()).delete(any(UsuarioEntity.class));
     }
+
+
+    @Test
+    void deveAtualizarMeuPerfilComSucesso() {
+
+        UUID id = UUID.randomUUID();
+
+        UsuarioEntity usuario = new UsuarioEntity();
+        usuario.setId(id);
+        usuario.setNome("Luccas");
+        usuario.setEmail("luccas@email.com");
+        usuario.setSenha("senha-antiga");
+        usuario.setPerfil(PerfilUsuario.USER);
+
+        SecurityContextHolder.getContext().setAuthentication(
+                new UsernamePasswordAuthenticationToken(
+                        "luccas@email.com",
+                        null
+                )
+        );
+
+        MeuPerfilAtualizacaoDTO dados = new MeuPerfilAtualizacaoDTO(
+                "Luccas Torres",
+                "luccas.novo@email.com",
+                "novaSenha123"
+        );
+
+        UsuarioResponseDTO respostaEsperada = new UsuarioResponseDTO(
+                id,
+                "Luccas Torres",
+                "luccas.novo@email.com",
+                PerfilUsuario.USER,
+                null
+        );
+
+        when(usuarioRepository.findByEmail("luccas@email.com"))
+                .thenReturn(Optional.of(usuario));
+
+        when(usuarioRepository.existsByEmailAndIdNot(
+                "luccas.novo@email.com", id))
+                .thenReturn(false);
+
+        when(passwordEncoder.encode("novaSenha123"))
+                .thenReturn("senha-criptografada");
+
+        when(usuarioMapper.toResponseDTO(usuario))
+                .thenReturn(respostaEsperada);
+
+        UsuarioResponseDTO resposta =
+                usuarioService.atualizarMeuPerfil(dados);
+
+        assertNotNull(resposta);
+        assertEquals("Luccas Torres", resposta.nome());
+        assertEquals("luccas.novo@email.com", resposta.email());
+        assertEquals("senha-criptografada", usuario.getSenha());
+        assertEquals(PerfilUsuario.USER, usuario.getPerfil());
+
+        verify(usuarioRepository).findByEmail("luccas@email.com");
+        verify(passwordEncoder).encode("novaSenha123");
+        verify(usuarioMapper).toResponseDTO(usuario);
+    }
+
+    @Test
+    void deveManterSenhaAtualQuandoNovaSenhaNaoForInformada() {
+
+        UUID id = UUID.randomUUID();
+
+        UsuarioEntity usuario = new UsuarioEntity();
+        usuario.setId(id);
+        usuario.setNome("Luccas");
+        usuario.setEmail("luccas@email.com");
+        usuario.setSenha("senha-criptografada");
+        usuario.setPerfil(PerfilUsuario.USER);
+
+        SecurityContextHolder.getContext().setAuthentication(
+                new UsernamePasswordAuthenticationToken(
+                        "luccas@email.com",
+                        null
+                )
+        );
+
+        MeuPerfilAtualizacaoDTO dados = new MeuPerfilAtualizacaoDTO(
+                "Luccas Atualizado",
+                "luccas@email.com",
+                null
+        );
+
+        when(usuarioRepository.findByEmail("luccas@email.com"))
+                .thenReturn(Optional.of(usuario));
+
+        when(usuarioRepository.existsByEmailAndIdNot(
+                "luccas@email.com", id))
+                .thenReturn(false);
+
+        when(usuarioMapper.toResponseDTO(usuario))
+                .thenReturn(new UsuarioResponseDTO(
+                        id,
+                        "Luccas Atualizado",
+                        "luccas@email.com",
+                        PerfilUsuario.USER,
+                        null
+                ));
+
+        usuarioService.atualizarMeuPerfil(dados);
+
+        assertEquals("senha-criptografada", usuario.getSenha());
+
+        verify(passwordEncoder, never()).encode(anyString());
+    }
+
+    @Test
+    void deveImpedirAtualizacaoComEmailDeOutroUsuario() {
+
+        UUID id = UUID.randomUUID();
+
+        UsuarioEntity usuario = new UsuarioEntity();
+        usuario.setId(id);
+        usuario.setNome("Luccas");
+        usuario.setEmail("luccas@email.com");
+        usuario.setSenha("senha-antiga");
+
+        SecurityContextHolder.getContext().setAuthentication(
+                new UsernamePasswordAuthenticationToken(
+                        "luccas@email.com",
+                        null
+                )
+        );
+
+        MeuPerfilAtualizacaoDTO dados = new MeuPerfilAtualizacaoDTO(
+                "Luccas",
+                "outro@email.com",
+                "novaSenha123"
+        );
+
+        when(usuarioRepository.findByEmail("luccas@email.com"))
+                .thenReturn(Optional.of(usuario));
+
+        when(usuarioRepository.existsByEmailAndIdNot(
+                "outro@email.com", id))
+                .thenReturn(true);
+
+        ResponseStatusException excecao = assertThrows(
+                ResponseStatusException.class,
+                () -> usuarioService.atualizarMeuPerfil(dados)
+        );
+
+        assertEquals(HttpStatus.CONFLICT, excecao.getStatusCode());
+
+        verify(passwordEncoder, never()).encode(anyString());
+        verify(usuarioMapper, never()).toResponseDTO(any(UsuarioEntity.class));
+    }
+
 }

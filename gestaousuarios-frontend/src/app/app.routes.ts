@@ -23,6 +23,13 @@ export const routes: Routes = [
         .then(m => m.Dashboard)
   },
   {
+    path: 'meu-perfil',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./features/usuarios/meu-perfil/meu-perfil')
+        .then(m => m.MeuPerfil)
+  },
+  {
     path: 'usuarios',
     canActivate: [authGuard],
     data: { perfil: 'ADMIN' },

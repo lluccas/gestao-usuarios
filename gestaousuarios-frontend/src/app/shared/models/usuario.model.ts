@@ -14,6 +14,12 @@ export interface UsuarioAtualizacao {
   perfil?: PerfilUsuario;
 }
 
+export interface MeuPerfilAtualizacao {
+  nome: string;
+  email: string;
+  senha?: string | null;
+}
+
 export interface UsuarioResponse {
   id: string;
   nome: string;
